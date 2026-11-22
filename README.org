@@ -1,0 +1,16 @@
+* Robotics
+
+** Communication
+
+- [ ] Google groups configured so that CCS students have access to it
+
+- [ ] Newsletter
+
+*** Conference #1
+
+- Each team
+  - [ ] Which platform
+  - [ ] Favorite part
+  - [ ] Biggest issue
+
+- Mr. Martin Sharing Code

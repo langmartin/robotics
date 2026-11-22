@@ -1,0 +1,45 @@
+* Sharing Code
+
+** Systems
+  - Using git on your teams laptop
+  - Using github to share code
+
+** Writing Sharable Code
+
+- Sharing with other teams
+- Sharing bits between auton and macros
+
+** Functions
+
+- Delay execution
+- Create local names
+- Allocate space for local variables
+
+** Returning Results Functionally
+
+- Make new structs
+- Copy small amounts, keeping unchanged pointers
+- ~std::optional~
+
+** Returning Results Traditionally
+
+- Mutate the struct passed in the first argument
+- Return status as an ~int~ or similar
+
+** Reasons to Functional
+
+- Make smaller chunks that are simple because they do one thing
+- Ok/Error wrappers help string together simple things to get
+  everything done
+- Careful struct copies are still pretty fast
+- Much easier to understand what went wrong when code gets bigger
+
+** Reasons to Pick Traditional
+
+- Faster if you have to make lots of data changes
+- Might keep memory consumption smaller
+
+** C++ complications
+  - Destroying allocated memory for local variables, but a
+    missile guidance system doesn't need a garbage collector
+  - Nature abhors a ~void~
