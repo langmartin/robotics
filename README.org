@@ -4,13 +4,13 @@
 
 - [ ] Google groups configured so that CCS students have access to it
 
-- [ ] Newsletter
+- [ ] Newsletter what does this mean
 
 *** Conference #1
 
 - Each team
-  - [ ] Which platform
-  - [ ] Favorite part
-  - [ ] Biggest issue
+  - [ ] Which programming platform are you using?
+  - [ ] Biggest issue with your code?
+  - [ ] Favorite part of your code?
 
-- Mr. Martin Sharing Code
+- Programming principles
