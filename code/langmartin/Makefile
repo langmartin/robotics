@@ -1,22 +1,12 @@
-GCC ?= g++
-CFLAGS ?= -c
-
 sources := $(shell find src -name '*.cpp')
-objects := $(sources:src/%.cpp=obj/%.o)
-outputs := obj bin
 
-build: $(outputs) bin/crdt-cpp
+bin/main: build/main build
+	mkdir -p bin
+	cp $< $@
 
-bin/crdt-cpp: $(objects)
-	$(GCC) -o $@ $^
+test: build
+	./build/tests
 
-$(objects): obj/%.o: src/%.cpp
-	$(GCC) -o $@ $(CFLAGS) $<
-
-$(outputs): %:
-	mkdir -p $@
-
-clean:
-	rm obj/* bin/crdt-cpp
-
-.PHONY: build clean
+build: CMakeLists.txt $(sources)
+	cmake -B build
+	(cd build; make)
