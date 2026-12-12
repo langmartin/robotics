@@ -1,12 +1,18 @@
-sources := $(shell find src -name '*.cpp')
+sources := $(shell find src test -name '*.cpp')
+build = .build
 
-bin/main: build/main build
+bin/main: $(build)
 	mkdir -p bin
-	cp $< $@
+	cp $</main $@
 
-test: build
-	./build/tests
+$(build): CMakeLists.txt $(sources)
+	cmake -B $(build)
+	(cd $(build); make)
 
-build: CMakeLists.txt $(sources)
-	cmake -B build
-	(cd build; make)
+test: $(build)
+	./$(build)/tests
+
+clean:
+	rm -rf $(build)
+
+.PHONY: test clean
