@@ -1,3 +1,8 @@
+#include <iostream>
+#include "pid.h"
+
+using namespace std;
+
 pid_state init_pid(int target) {
   pid_state pid;
   pid.error = 0;
