@@ -1,14 +1,23 @@
 #include <iostream>
+
 using namespace std;
 
 struct pid_state {
-  int error, integral, target, kp, ki, kd;
+  int
+    error,
+    integral,
+    target,
+    position,
+    kp,
+    ki,
+    kd;
 };
 
 struct robot_state {
-  pid_state x;
-  pid_state y;
-  pid_state rotation;
+  pid_state
+    x,
+    y,
+    rotation;
 };
 
 pid_state init_pid(int target) {
@@ -28,7 +37,16 @@ robot_state init(int target_x, int target_y, int target_rotation) {
   pid.x = init_pid(target_x);
   pid.y = init_pid(target_y);
   pid.rotation = init_pid(target_rotation);
+
   return pid;
+}
+
+int set_target(robot_state rs, int x, int y, int rotation) {
+  rs.x.target = x;
+  rs.y.target = y;
+  rs.rotation.target = rotation;
+
+  return 0;
 }
 
 int pid_step(pid_state pid, int interval, int measurement) {
@@ -36,19 +54,17 @@ int pid_step(pid_state pid, int interval, int measurement) {
   pid.error = pid.target - measurement;
   pid.integral = pid.integral + pid.error * interval;
   int derivative = (pid.error - old_error) / interval;
-  return pid.error * pid.kp + pid.integral * pid.ki + derivative * pid.kd;
+  pid.position = pid.error * pid.kp + pid.integral * pid.ki + derivative * pid.kd;
+
+  return 0;
 }
 
-struct drive {
-  int x, y, rotation;
-};
+int robot_step(robot_state pid, int interval, int x, int y, int rotation) {
+  pid_step(pid.x, interval, x);
+  pid_step(pid.y, interval, y);
+  pid_step(pid.rotation, interval, rotation);
 
-drive robot_step(robot_state pid, int interval, int x, int y, int rotation) {
-  drive output;
-  output.x = pid_step(pid.x, interval, x);
-  output.y = pid_step(pid.y, interval, y);
-  output.rotation = pid_step(pid.rotation, interval, rotation);
-  return output;
+  return 0;
 }
 
 int main() {
