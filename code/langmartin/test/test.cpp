@@ -1,10 +1,6 @@
 #include <catch2/catch_test_macros.hpp>
 #include <cstdint>
-#include "main.cpp"
-
-uint32_t factorial( uint32_t number ) {
-    return number <= 1 ? number : factorial(number-1) * number;
-}
+#include "../src/pid.h"
 
 TEST_CASE( "pid", "[pid]" ) {
   int target = 0;
