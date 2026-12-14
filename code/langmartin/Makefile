@@ -1,6 +1,9 @@
 sources := $(shell find src test -name '*.cpp')
 build = .build
 
+test: $(build)
+	./$(build)/tests
+
 bin/main: $(build)
 	mkdir -p bin
 	cp $</main $@
@@ -8,9 +11,6 @@ bin/main: $(build)
 $(build): CMakeLists.txt $(sources)
 	cmake -B $(build)
 	(cd $(build); make)
-
-test: $(build)
-	./$(build)/tests
 
 clean:
 	rm -rf $(build)
