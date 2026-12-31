@@ -3,12 +3,49 @@
 ** Systems
 
 - Using git on your teams laptop
+
+  You don't have to have github accounts to track code changes on your
+  team laptop, but you should get one setup for sharing code.
+
+  In VS Code, the squiggly "branch" icon with three circles shows the
+  version control history. Committing a batch of changes allows you to
+  save your work with a label. Helpful labels will allow you to get
+  back old versions of your work, which can be a clutch play in
+  competition.
+
 - Using github to share code
+
+  Github has a lot of options, just creating a repository on github
+  and uploading your code to its ~main~ branch will make it possible
+  to edit your code on several different computers and make it easier
+  to share links to parts of it.
 
 ** Writing Sharable Code
 
+- What do you mean?
+
+  Code can be written so that it's relatively easy to copy a section
+  to another part of your program or to another program all together
+  and still get it to work. It's also possible to write code so that
+  you have to change names all through or change how data is
+  structured to get it to work in a new program.
+
 - Sharing with other teams
+
+  Code that's self-contained and defines its own way to pass in data
+  can be reused in lots of different programs. We want to construct
+  the functions so that all the variables they used are passed in and
+  not referenced as a global variable. Results can either be returned
+  or can modify a struct or object passed as an argument.
+
+  Building up a library of code will help teams help each other with
+  programming.
+
 - Sharing bits between auton and macros
+
+  The same handling of arguments and results that helps share between
+  teams can be used to split up the library code into logical chunks
+  that can be used in more than one context.
 
 ** Functions
 

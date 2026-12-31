@@ -2,11 +2,21 @@
 
 ** Communication
 
-- [ ] Google groups configured so that CCS students have access to it
+- Slack for CCS Robotics. Email accounts ~@students.ccsk12.com~ are
+  allowed to join.
+  https://ccs12krobotics.slack.com/
 
-- [ ] Newsletter what does this mean
+- Newsletters here: [[./news/README.org]]
 
-*** Conference #1
+** Conferences
+
+*** Number Zero
+
+- Orientation
+
+- Placement Quiz
+
+*** Number One
 
 - Each team
   - [ ] Which programming platform are you using?
